@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "isolatedModules": false,
+    "incremental": false,
+    "outDir": ".next/diagnostic-tests",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": ["lib/diagnostic/diagnosticEngine.test.ts", "lib/booking/booking.test.ts"]
+}

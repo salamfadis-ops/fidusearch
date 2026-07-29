@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DiagnosticRequestStatus {
+  PENDING
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  ARCHIVED
+}
+
+model DiagnosticRequest {
+  id                     String                  @id @default(cuid())
+  lastName               String                  @db.VarChar(100)
+  firstName              String                  @db.VarChar(100)
+  phone                  String                  @db.VarChar(32)
+  email                  String                  @db.VarChar(254)
+  privacyConsent         Boolean
+  privacyConsentAt       DateTime
+  privacyPolicyVersion   String                  @db.VarChar(20)
+  marketingConsent       Boolean                 @default(false)
+  marketingConsentAt     DateTime?
+  source                 String                  @default("diagnostic-result") @db.VarChar(50)
+  diagnosticRulesVersion String?                 @db.VarChar(20)
+  canton                 String                  @db.VarChar(50)
+  score                  Int?                    @db.SmallInt
+  diagnosticAnswers      Json
+  notes                  String?                 @db.Text
+  status                 DiagnosticRequestStatus @default(PENDING)
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+
+  @@index([email])
+  @@index([status, createdAt])
+}
